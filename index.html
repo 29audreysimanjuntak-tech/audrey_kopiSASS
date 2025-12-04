@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>What Coffee Are U?</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand" onclick="goHome()">
+      <span class="logo-emoji">☕</span>
+      <span class="logo-text">What Coffee Are U?</span>
+    </div>
+
+    <nav class="nav">
+      <a href="#home" onclick="navigateTo('home')">Home</a>
+      <a href="#about" onclick="navigateTo('about')">About</a>
+      <a href="#menu" onclick="navigateTo('menu')">Jenis Kopi</a>
+      <a href="#review" onclick="navigateTo('review')">Review</a>
+      <a href="#qa" onclick="navigateTo('qa')">Q&A</a>
+      <a href="#contact" onclick="navigateTo('contact')">Kontak</a>
+      <button class="btn-chart" title="Chart / Ringkasan">📊 Chart</button>
+    </nav>
+
+    <button class="burger" aria-label="menu" onclick="toggleMobileNav()">☰</button>
+  </header>
+
+  <!-- MOBILE BOTTOM CLASS SELECTION -->
+  <div class="mobile-bottom">
+    <button onclick="navigateTo('home')">Home</button>
+    <button onclick="navigateTo('menu')">Kopi</button>
+    <button onclick="navigateTo('about')">About</button>
+    <button onclick="navigateTo('contact')">Kontak</button>
+  </div>
+
+  <main id="app">
+    <!-- HOME -->
+    <section id="home" class="page page--home">
+      <div class="hero">
+        <h1>Temukan Kopi yang Mewakili Dirimu</h1>
+        <p class="sub">Pilihan kopi bisa sedikit memberitahu siapa kamu. Cek 15 jenis kopi + kepribadian!</p>
+        <div class="hero-cta">
+          <button onclick="navigateTo('menu')" class="primary">Jelajahi Jenis Kopi</button>
+          <button onclick="navigateTo('about')" class="secondary">Tentang Situs</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT (navigasi ke halaman "about" penuh) -->
+    <section id="about" class="page page--about hidden">
+      <div class="card wide">
+        <h2>About</h2>
+        <p>
+          Website ini berisi informasi menarik tentang kopi dan kira-kira bagaimana kepribadianmu berdasarkan kopi yang kamu suka.
+          Kami menyajikan penjelasan bahan & kandungan tiap kopi serta interpretasi kepribadian dengan bahasa ringan dan menyenangkan.
+        </p>
+
+        <h3>Apa yang bisa kamu lakukan di sini?</h3>
+        <ul>
+          <li>Menjelajahi 15 jenis kopi populer.</li>
+          <li>Membaca bahan & kandungan setiap kopi.</li>
+          <li>Menemukan gambaran kepribadian berdasarkan pilihan kopimu.</li>
+          <li>Responsif di mobile — ada tombol class selection di bawah layar untuk navigasi cepat.</li>
+        </ul>
+
+        <p>
+          Ingat: ini hanya hiburan dan inspirasi — kepribadian nyata kamu jauh lebih kaya daripada secangkir kopi saja. Selamat eksplor!
+        </p>
+
+        <a class="about-btn" onclick="navigateTo('menu')">Lihat Menu Kopi →</a>
+      </div>
+    </section>
+
+    <!-- MENU / Jenis Kopi -->
+    <section id="menu" class="page page--menu hidden">
+      <div class="card">
+        <h2>Jenis Kopi (15)</h2>
+        <p class="muted">Klik salah satu untuk membuka halaman detail tentang bahan, kandungan, dan kepribadian.</p>
+
+        <div id="coffeeGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- REVIEW -->
+    <section id="review" class="page hidden">
+      <div class="card wide">
+        <h2>Review</h2>
+        <div class="reviews">
+          <blockquote>⭐️⭐️⭐️⭐️⭐️ "Seru & kreatif — pas buat hiburan saat nongkrong!" — Aulia</blockquote>
+          <blockquote>⭐️⭐️⭐️⭐️ "Desainnya cerah dan mudah dipakai." — Rafi</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Q&A -->
+    <section id="qa" class="page hidden">
+      <div class="card wide">
+        <h2>Q & A</h2>
+        <p><strong>Q:</strong> Apakah hasil kepribadian ini ilmiah?<br>
+           <strong>A:</strong> Ini bersifat hiburan dan interpretatif — dibuat untuk menyenangkan & memberi insight ringan.</p>
+
+        <p><strong>Q:</strong> Apakah ini shop / jualan?<br>
+           <strong>A:</strong> Bukan. Website ini fokus ke informasi kopi & kepribadian, bukan penjualan produk.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page hidden">
+      <div class="card wide">
+        <h2>Kontak</h2>
+        <p>Instagram: <a href="#" onclick="event.preventDefault()">@whatcoffeeareu</a></p>
+        <p>Email: <a href="mailto:hello@whatcoffeeareu.example">hello@whatcoffeeareu.example</a></p>
+      </div>
+    </section>
+
+    <!-- DETAIL PAGE (dynamically rendered; acts like halaman baru) -->
+    <section id="detail" class="page page--detail hidden">
+      <div class="card detail-card">
+        <button class="back" onclick="goBack()">← Kembali</button>
+        <div id="detailContent"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <small>© What Coffee Are U? — Fun personality guide • 2025</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
